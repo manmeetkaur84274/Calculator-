@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<style>
+    body {
+        background-color: #000;
+        font-family: Arial, sans-serif;
+
+    }
+
+    .btn {
+        height: 90px;
+        border-radius: 26px;
+        background-color: #222222;
+        color: #f5f5f5;
+        font-size: 32px;
+        font-weight: 400;
+        transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+        background-color: #333333;
+
+    }
+
+    .operator {
+        color: #ff8515;
+    }
+
+    .equal {
+        background-color: #ff8515;
+        color: #f5f5f5;
+    }
+
+    .equal:hover {
+        background-color: #e9780c;
+
+    }
+</style>
+
+<body class="min-h-screen bg-black text-white">
+
+    <div class=" mx-auto min-h-screen w-full  flex max-w-md flex-col px-5 py-4">
+
+        <header class="flex justify-between items-center px-1 py-4">
+            <button class="text-2xl text-gray-300"><i class="ri-arrow-left-down-long-line"></i></button>
+
+            <nav class=" flex items-center gap-7 text-xl">
+
+                <span class="font-bold text-gray-200 "> Calculator</span>
+                <span class="text-gray-500 "> Converter</span>
+            </nav>
+
+            <button class="text-2xl text-gray-300"><i class="ri-more-2-line"></i></button>
+        </header>
+
+        <section class=" pb-8">
+            <div class="flex items-end justify-end h-20 mb-4 ">
+
+                <input id="input" class=" text-white bg-black  h-full w-full font-light text-4xl " value="0">
+
+            </div>
+
+
+        </section>
+
+        <section class=" cont grid grid-cols-4 gap-3 pb-2">
+
+            <button class="btn operator">AC</button>
+            <button class="btn operator">DEL</button>
+            <button class="btn operator">%</button>
+            <button class="btn operator "><i class="ri-divide-line"></i></button>
+
+            <button class="btn ">7</button>
+            <button class="btn ">8</button>
+            <button class="btn ">9</button>
+            <button class=" cross btn operator  "><i class="ri-close-line"></i></button>
+
+            <button class="btn ">4</button>
+            <button class="btn ">5</button>
+            <button class="btn ">6</button>
+            <button class="btn operator ">-</button>
+
+            <button class="btn ">1</button>
+            <button class="btn ">2</button>
+            <button class="btn ">3</button>
+            <button class="btn operator add">+</button>
+
+            <button class="btn operator">⌘</button>
+            <button class="btn ">0</button>
+            <button class="btn ">.</button>
+            <button class="btn equal">=</button>
+
+        </section>
+
+
+
+    </div>
+
+</body>
+
+<script>
+
+
+
+    let buttons = document.querySelectorAll("button")
+    let cont = document.querySelector(".cont")
+
+    let input = document.querySelector("#input")
+
+    // let add = document.addEventListener(".add")
+    // let str="";
+
+    // let arr= Array.from(buttons);
+    // arr.forEach(button=>{
+    //     button.addEventListener("click",(e)=>{
+
+    //         if(e.target.innerHtml=='='){
+    //             str=eval(str);
+
+    //             input.value=str;
+    //         }
+    //         str+=e.target.innerHtml;
+    //         input.value=str;
+
+
+    //     })
+    // })
+
+    let str = " "
+
+    // add.addEventListener("click", function (e) {
+    //     e.target.innerHtml = '+'
+
+
+    // })
+
+    // buttons.addEventListener("click",function(){
+    //     input.value.innertext=""
+    // })
+
+let isResultDisplay = false;
+
+    cont.addEventListener("click", function (e) {
+        if (e.target.matches("button")) {
+            console.log("click", e.target.innerText);
+            let localval = localStorage.getItem("val")
+
+            if (localval) {
+
+                input.value = ""
+                localStorage.removeItem("val")
+                // input.value += e.target.innerText;
+            }
+
+            if (input.value == 0) {
+                input.value = ""
+                
+            }
+            
+            if (e.target.children[0]) {
+                console.log(e.target.children[0]); // e.g., "span", "i", or "svg"
+                input.value += "*"
+            }
+
+            switch (e.target.innerText) {
+
+                case "=":
+                    
+                    if (input.value !== "") {
+                        input.value = eval(input.value);
+                        isResultDisplay = true;
+                        localStorage.setItem("val",1)
+
+                        // input.value.innertext=" "
+                    }
+
+                    break;
+
+                    // console.log(input.value);
+                    // input.value = eval(input.value)
+
+
+                    break;
+
+                case "AC":
+                    console.log(input.value);
+                    input.value = "0"
+                    localStorage.removeItem("val")
+
+                    break;
+
+
+                default:
+
+                
+                    input.value += e.target.innerText;
+
+                    break;
+
+
+                // default:
+
+                //      input.value += e.target.innerText;
+                //     break;
+            }
+
+
+
+        }
+    })
+
+
+
+</script>
+
+</html>
